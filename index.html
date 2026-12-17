@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyGlow — Your Study Space</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body data-theme="garden">
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<!-- LOGIN SCREEN -->
+<section class="auth-screen" id="auth-screen">
+  <form class="auth-card glass" id="auth-form">
+    <div class="auth-logo">✿</div>
+
+    <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+    <h1>Welcome to <span>StudyGlow</span></h1>
+    <p class="muted">Enter your name and email to open your own saved study space.</p>
+
+    <label for="auth-name">Your name</label>
+    <input id="auth-name" class="text-input" placeholder="Enter your name" maxlength="35">
+
+    <label for="auth-email">Email address</label>
+    <input id="auth-email" class="text-input" type="email" placeholder="you@example.com" required>
+
+    <button class="primary-btn auth-submit" type="submit">
+      Continue to my space →
+    </button>
+
+    <p class="auth-hint">
+      Your progress is saved separately for each email on this browser.
+      This demo does not sync between devices.
+    </p>
+  </form>
+</section>
+
+
+<!-- MAIN WEBSITE -->
+<div class="app-shell" id="app-shell" hidden>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar glass">
+
+    <a class="brand" href="#" data-page="dashboard">
+      <span class="brand-mark">✿</span>
+      <span>
+        study<span class="brand-light">glow</span>
+        <small>YOUR LITTLE STUDY SPACE</small>
+      </span>
+    </a>
+
+    <div class="side-label">WORKSPACE</div>
+
+    <nav class="nav-list">
+      <button class="nav-item active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+      <button class="nav-item" data-page="profile"><span>♡</span>Profile</button>
+      <button class="nav-item" data-page="timer"><span>◷</span>Study timer</button>
+      <button class="nav-item" data-page="notes"><span>▤</span>My notes</button>
+      <button class="nav-item" data-page="planner"><span>▦</span>Study planner</button>
+      <button class="nav-item" data-page="calendar"><span>▣</span>Calendar</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="side-label">PERSONALISE</div>
+
+      <button class="nav-item" data-page="themes">
+        <span>✧</span>Themes
+      </button>
+
+      <div class="sidebar-quote">
+        “Small steps every day<br>make big dreams happen.”
+        <span>✦</span>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="online-dot"></span>
+        Separate space for each email
+      </div>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-area">
+
+    <header class="topbar">
+      <div>
+        <div class="eyebrow" id="top-date">YOUR SPACE • TODAY</div>
+        <div class="top-title">Make today count <span>✦</span></div>
+      </div>
+
+      <div class="account-actions">
+        <span class="signed-in-email" id="signed-in-email"></span>
+
+        <button class="avatar-button" data-page="profile" title="Open profile">
+          <span id="avatar-initial">G</span>
+        </button>
+
+        <button class="logout-btn" id="logout-button">Log out ↗</button>
+      </div>
+    </header>
+
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow" id="greeting-time">A FRESH START</p>
+          <h1 id="welcome-heading">Good evening<span>, friend!</span></h1>
+          <p class="muted" id="welcome-sub">
+            A little progress each day adds up to big results.
+          </p>
+        </div>
+
+        <div class="date-pill">
+          <span>☼</span>
+          <div>
+            <b id="today-date"></b>
+            <small id="today-day"></small>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- STATS -->
+      <div class="stats-grid">
+
+        <article class="stat-card glass">
+          <div class="stat-icon lilac">✧</div>
+          <div>
+            <small>Today's progress</small>
+            <strong id="progress-number">0%</strong>
+            <span class="stat-foot">of your daily tasks</span>
+          </div>
+          <div class="mini-ring" id="progress-ring">
+            <span id="ring-number">0%</span>
+          </div>
+        </article>
+
+        <article class="stat-card glass">
+          <div class="stat-icon peach">✓</div>
+          <div>
+            <small>Tasks completed</small>
+            <strong id="completed-count">0</strong>
+            <span class="stat-foot">keep the momentum</span>
+          </div>
+        </article>
+
+        <article class="stat-card glass">
+          <div class="stat-icon mint">◷</div>
+          <div>
+            <small>Study time planned</small>
+            <strong id="study-hours">0h 0m</strong>
+            <span class="stat-foot">in your weekly planner</span>
+          </div>
+        </article>
+
+        <article class="stat-card glass">
+          <div class="stat-icon score-icon">🏆</div>
+          <div>
+            <small>Today's score</small>
+            <strong id="daily-score">0 XP</strong>
+            <span class="stat-foot" id="score-message">Complete tasks to earn points</span>
+          </div>
+        </article>
+
+      </div>
+
+
+      <!-- PROGRESS GRAPH -->
+      <article class="panel glass chart-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR CONSISTENCY</p>
+            <h2>Daily progress</h2>
+            <p class="muted">Compare your daily completion this month with last month.</p>
+          </div>
+
+          <span class="chart-badge">THIS MONTH VS LAST MONTH ↗</span>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="progressChart"></canvas>
+        </div>
+      </article>
+
+
+      <!-- PET COMPANION -->
+      <article class="panel glass pet-panel" id="pet-panel">
+
+        <div class="pet-copy">
+          <p class="eyebrow">YOUR LITTLE COMPANION</p>
+          <h2 id="pet-title">Meet your garden friend</h2>
+          <p class="muted" id="pet-description">
+            Every little effort helps your companion grow.
+          </p>
+
+          <div class="pet-level-row">
+            <span id="pet-stage">Baby stage · Level 1</span>
+            <b id="pet-xp">0 lifetime XP</b>
+          </div>
+
+          <div class="pet-progress">
+            <span id="pet-progress-fill"></span>
+          </div>
+
+          <p class="tiny muted" id="pet-month-message">
+            Keep showing up for yourself this month.
+          </p>
+        </div>
+
+        <div class="pet-scene" id="pet-scene">
+          <span class="pet-spark spark-one">✦</span>
+          <span class="pet-spark spark-two">✧</span>
+          <span class="pet-character" id="pet-character">🦋</span>
+          <span class="pet-ground">✿　✿　✿</span>
+        </div>
+
+      </article>
+
+
+      <!-- TASKS -->
+      <div class="task-heading">
+        <div>
+          <p class="eyebrow">MAKE IT HAPPEN</p>
+          <h2>Today's tasks</h2>
+          <p class="muted">Add a task, tick it off, and watch your progress grow.</p>
+        </div>
+
+        <button class="primary-btn" id="open-task-form">＋ Add a task</button>
+      </div>
+
+
+      <div class="task-grid" id="task-grid">
+
+        <article class="task-card glass" data-category="important">
+          <div class="task-card-head">
+            <div><span class="task-emoji">⭐</span><h3>Most important</h3></div>
+            <span class="task-count">0 tasks</span>
+          </div>
+          <form class="task-form">
+            <input name="task" placeholder="Add an important task..." maxlength="100" required>
+            <button aria-label="Add task">＋</button>
+          </form>
+          <ul class="task-list"></ul>
+        </article>
+
+        <article class="task-card glass" data-category="urgent">
+          <div class="task-card-head">
+            <div><span class="task-emoji">🔥</span><h3>Urgent tasks</h3></div>
+            <span class="task-count">0 tasks</span>
+          </div>
+          <form class="task-form">
+            <input name="task" placeholder="What needs attention?" maxlength="100" required>
+            <button aria-label="Add task">＋</button>
+          </form>
+          <ul class="task-list"></ul>
+        </article>
+
+        <article class="task-card glass" data-category="daily">
+          <div class="task-card-head">
+            <div><span class="task-emoji">🌱</span><h3>Daily basis</h3></div>
+            <span class="task-count">0 tasks</span>
+          </div>
+          <form class="task-form">
+            <input name="task" placeholder="Your daily routine..." maxlength="100" required>
+            <button aria-label="Add task">＋</button>
+          </form>
+          <ul class="task-list"></ul>
+        </article>
+
+        <article class="task-card glass" data-category="other">
+          <div class="task-card-head">
+            <div><span class="task-emoji">🪄</span><h3>Other work</h3></div>
+            <span class="task-count">0 tasks</span>
+          </div>
+          <form class="task-form">
+            <input name="task" placeholder="Anything else..." maxlength="100" required>
+            <button aria-label="Add task">＋</button>
+          </form>
+          <ul class="task-list"></ul>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- PROFILE -->
+    <section class="page" id="page-profile">
+      <div class="page-intro">
+        <p class="eyebrow">A LITTLE ABOUT YOU</p>
+        <h1>Your profile</h1>
+        <p class="muted">Make this study space feel like yours.</p>
+      </div>
+
+      <article class="panel glass profile-panel">
+        <div class="profile-art">♡</div>
+
+        <div class="profile-fields">
+          <label for="profile-name">Your name</label>
+          <input id="profile-name" class="text-input" placeholder="Enter your name" maxlength="35">
+
+          <label for="profile-email">Email address</label>
+          <input id="profile-email" class="text-input" readonly>
+
+          <button class="primary-btn" id="save-profile">Save profile</button>
+
+          <p class="muted tiny">Your progress belongs to this email profile on this browser.</p>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- TIMER -->
+    <section class="page" id="page-timer">
+      <div class="page-intro">
+        <p class="eyebrow">FOCUS ON ONE THING</p>
+        <h1>Study timer</h1>
+        <p class="muted">Choose a session and give your mind a little space to focus.</p>
+      </div>
+
+      <div class="timer-layout">
+
+        <article class="panel glass timer-panel">
+          <div class="timer-mode" id="timer-mode">FOCUS SESSION</div>
+
+          <div class="timer-circle">
+            <div>
+              <strong id="timer-display">25:00</strong>
+              <span id="timer-caption">TIME TO FOCUS</span>
+            </div>
+          </div>
+
+          <div class="timer-presets">
+            <button class="preset active" data-minutes="30">
+              30 min <small>25 study + 5 break</small>
+            </button>
+
+            <button class="preset" data-minutes="60">
+              60 min <small>55 study + 5 break</small>
+            </button>
+          </div>
+
+          <div class="timer-controls">
+            <button class="primary-btn" id="timer-start">Start focus</button>
+            <button class="soft-btn" id="timer-reset">↻ Reset</button>
+          </div>
+
+          <p class="muted tiny" id="timer-status">Ready when you are. You’ve got this!</p>
+        </article>
+
+        <article class="panel glass timer-tip">
+          <span class="big-emoji">☕</span>
+          <p class="eyebrow">A GENTLE REMINDER</p>
+          <h2>Rest is part of the process.</h2>
+          <p class="muted">
+            When your focus session ends, take a 5-minute break.
+            Stretch, drink some water, and come back refreshed.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- NOTES -->
+    <section class="page" id="page-notes">
+      <div class="page-intro">
+        <p class="eyebrow">KEEP IT ALL TOGETHER</p>
+        <h1>My notes</h1>
+        <p class="muted">Your PDFs and study material, saved in this browser.</p>
+      </div>
+
+      <article class="panel glass upload-panel">
+        <div class="upload-symbol">⇧</div>
+        <h2>Drop your study material here</h2>
+        <p class="muted">Choose PDF files from your device. They stay saved in this browser.</p>
+
+        <label class="primary-btn upload-btn" for="pdf-upload">＋ Upload PDF</label>
+        <input type="file" id="pdf-upload" accept="application/pdf,.pdf" multiple hidden>
+
+        <p class="tiny muted">Tip: large PDFs use your browser's local storage space.</p>
+      </article>
+
+      <div class="section-heading notes-heading">
+        <div>
+          <p class="eyebrow">YOUR LIBRARY</p>
+          <h2>Saved documents</h2>
+        </div>
+        <span class="chart-badge" id="notes-count">0 FILES</span>
+      </div>
+
+      <div class="notes-grid" id="notes-grid"></div>
+    </section>
+
+
+    <!-- WEEKLY PLANNER -->
+    <section class="page" id="page-planner">
+      <div class="page-intro">
+        <p class="eyebrow">PLAN YOUR WEEK</p>
+        <h1>Study planner</h1>
+        <p class="muted">Add subjects and study duration for each day.</p>
+      </div>
+
+      <article class="panel glass planner-panel">
+        <div class="planner-top">
+          <div>
+            <h2>Weekly timetable</h2>
+            <p class="muted tiny">Add as many study sessions as you need.</p>
+          </div>
+          <span class="chart-badge" id="week-total">0 HOURS THIS WEEK</span>
+        </div>
+
+        <div class="planner-grid" id="planner-grid"></div>
+      </article>
+    </section>
+
+
+    <!-- CALENDAR -->
+    <section class="page" id="page-calendar">
+      <div class="page-intro">
+        <p class="eyebrow">REMEMBER WHAT MATTERS</p>
+        <h1>Your calendar</h1>
+        <p class="muted">Click any date to add a note or reminder.</p>
+      </div>
+
+      <div class="calendar-layout">
+
+        <article class="panel glass calendar-panel">
+          <div class="calendar-head">
+            <button class="icon-btn" id="prev-month">‹</button>
+            <h2 id="calendar-month"></h2>
+            <button class="icon-btn" id="next-month">›</button>
+          </div>
+
+          <div class="calendar-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span>
+            <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+
+          <div class="calendar-days" id="calendar-days"></div>
+        </article>
+
+        <article class="panel glass calendar-note">
+          <p class="eyebrow">YOUR REMINDER</p>
+          <h2 id="selected-date-title">Select a date</h2>
+
+          <textarea id="calendar-note-input"
+            placeholder="Write a reminder, deadline or little note..."
+            disabled></textarea>
+
+          <button class="primary-btn" id="save-calendar-note" disabled>
+            Save note
+          </button>
+
+          <p class="tiny muted" id="calendar-note-status">
+            Choose a date on the calendar to begin.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- THEMES -->
+    <section class="page" id="page-themes">
+      <div class="page-intro">
+        <p class="eyebrow">SET YOUR MOOD</p>
+        <h1>Choose a theme</h1>
+        <p class="muted">A little change of scenery can make study time feel special.</p>
+      </div>
+
+      <div class="theme-grid">
+
+        <button class="theme-card garden-theme" data-theme-choice="garden">
+          <span>🌷</span><b>Morning garden</b>
+          <small>Flowers & fresh greenery</small>
+        </button>
+
+        <button class="theme-card moon-theme" data-theme-choice="moon">
+          <span>🌙</span><b>Moonlight</b>
+          <small>Stars & dreamy nights</small>
+        </button>
+
+        <button class="theme-card desert-theme" data-theme-choice="desert">
+          <span>🏜️</span><b>Desert</b>
+          <small>Warm golden dunes</small>
+        </button>
+
+        <button class="theme-card fire-theme" data-theme-choice="fire">
+          <span>🐉</span><b>Dragon fire</b>
+          <small>Ember & fiery glow</small>
+        </button>
+
+        <button class="theme-card sakura-theme" data-theme-choice="sakura">
+          <span>🌸</span><b>Japan bloom</b>
+          <small>Soft cherry blossoms</small>
+        </button>
+
+        <button class="theme-card lotus-theme" data-theme-choice="lotus">
+          <span>🪷</span><b>Lotus pond</b>
+          <small>Peaceful lotus garden</small>
+        </button>
+
+        <button class="theme-card day-theme" data-theme-choice="day">
+          <span>☀️</span><b>Normal day</b>
+          <small>Bright & minimal</small>
+        </button>
+
+        <button class="theme-card night-theme" data-theme-choice="night">
+          <span>🌌</span><b>Normal night</b>
+          <small>Calm dark mode</small>
+        </button>
+
+        <button class="theme-card water-theme" data-theme-choice="water">
+          <span>🐠</span><b>Fish & water</b>
+          <small>Cool ocean blues</small>
+        </button>
+
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      Made with care for your little-big dreams <span>✿</span>
+    </footer>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
